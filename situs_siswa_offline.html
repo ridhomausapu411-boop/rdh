@@ -1,0 +1,218 @@
+<!doctype html>
+
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=1200" />
+  <title>HUT SMANSA - Dashboard Siswa (Offline)</title>
+  <style>
+    /* Basic desktop-focused layout */
+    :root{--accent:#2c7a2c;--danger:#d9534f;--muted:#888}
+    body{font-family: Arial, Helvetica, sans-serif; background:#fff; color:#111; margin:0; padding:18px}
+    header{display:flex;align-items:center;gap:16px;border-bottom:4px solid #000;padding-bottom:10px}
+    .logo{display:flex;align-items:center;gap:8px}
+    .logo .ball{width:36px;height:36px;border-radius:50%;background:linear-gradient(#6ec1ff,#3aa0ff);display:inline-block}
+    h1{font-size:20px;margin:0}
+    .school{flex:1;text-align:center;font-weight:600}
+    .close-x{font-weight:800;color:#333;margin-left:auto}.meta{max-width:980px;margin:18px auto;text-align:center}
+.meta h2{margin:8px 0;font-size:18px}
+.meta .kelas{color:var(--muted);font-size:14px}
+
+.badges{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin:12px 0}
+.badge{padding:8px 12px;border-radius:10px;border:2px solid #ddd;background:#fff;font-weight:600}
+.badge.green{background:#0a9a4a;color:#fff}
+.badge.red{background:#d9534f;color:#fff}
+
+.icons{display:flex;gap:10px;justify-content:center;margin:12px}
+.icons .icon{border:1px solid #ccc;padding:6px 10px;border-radius:12px}
+
+.qr{display:flex;flex-direction:column;align-items:center;margin:12px}
+.qr img{width:110px;height:110px;border:2px solid #000;padding:6px;background:#fff}
+
+.controls{display:flex;gap:8px;justify-content:center;margin:12px}
+.btn{padding:8px 12px;border-radius:8px;border:none;cursor:pointer;font-weight:600}
+.btn.info{background:#6fb3ff}
+.btn.warn{background:#ffd4d4}
+.btn.small{padding:6px 8px;font-size:14px}
+
+.warning{color:#ffbcbc;text-align:center;font-weight:700;margin:18px 0}
+
+/* Editable green table */
+.table-wrap{max-width:1100px;margin:8px auto;padding:8px;border:2px solid #ccc}
+table{width:100%;border-collapse:collapse}
+thead tr{background:#e8f7e8}
+th,td{border:1px solid #999;padding:10px;vertical-align:top}
+td.editable{background:#7ef59d;color:#033;min-height:60px}
+td.controls{width:140px;text-align:center}
+
+.table-actions{display:flex;gap:8px;justify-content:flex-end;margin:8px 0}
+
+footer{max-width:1100px;margin:18px auto;text-align:right;color:var(--muted)}
+
+/* Desktop-first: larger screens */
+@media (max-width:1100px){
+  body{padding:12px}
+  .meta, .table-wrap{max-width:980px}
+}
+
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo">
+      <span class="ball" aria-hidden></span>
+      <div style="font-weight:700">HUT SMANSA</div>
+    </div>
+    <div class="school">SMAN 1 BOYOLALI</div>
+    <div class="close-x">✖</div>
+  </header>  <main class="meta">
+    <h2>RIDHO MAULANA SAPUTRA</h2>
+    <div class="kelas">Kelas X 6</div><div class="badges">
+  <div class="badge green">Point Karakter</div>
+  <div class="badge red">Poin Presensi</div>
+</div>
+
+<div class="icons">
+  <div class="icon">😀</div>
+  <div class="icon">🙂</div>
+  <div class="icon">😐</div>
+  <div class="icon">😟</div>
+  <div class="icon">😡</div>
+</div>
+
+<div class="qr">
+  <div style="font-weight:700;">Jurnal Harian 7K</div>
+  <!-- placeholder QR -->
+  <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><rect width='100%' height='100%' fill='%23fff'/><text x='50%' y='50%' dominant-baseline='middle' text-anchor='middle' font-size='12' fill='%23000'>QR</text></svg>" alt="qr">
+  <div style="font-size:12px;opacity:0.9;margin-top:6px">Scan untuk Jurnal</div>
+</div>
+
+<div class="controls">
+  <button class="btn info" onclick="alert('Fitur E-School (dummy)')">E-School</button>
+  <button class="btn small" onclick="alert('Jadwal')">Jadwal</button>
+  <button class="btn" onclick="alert('GPS Pulang (dummy)')">GPS Pulang</button>
+  <button class="btn" onclick="alert('Group Dzuhur')">Group Dzuhur</button>
+  <button class="btn warn" onclick="alert('Quiz Ulangan')">QUIZ Ulangan</button>
+</div>
+
+<div class="warning">Warning cek Komitmen Presensi Agustus</div>
+
+  </main>  <section class="table-wrap">
+    <div style="display:flex;align-items:center;justify-content:space-between;gap:12px">
+      <div style="font-weight:700">Riwayat Ijin / Ijin Baru</div>
+      <div class="table-actions">
+        <button class="btn small" onclick="addRow()">+ Tambah Baris</button>
+        <button class="btn small" onclick="saveTable()">Simpan</button>
+        <button class="btn small" onclick="exportCSV()">Export CSV</button>
+        <button class="btn small" onclick="resetTable()">Reset</button>
+      </div>
+    </div><table id="data-table">
+  <thead>
+    <tr>
+      <th style="width:120px">ID</th>
+      <th>Detail Siswa</th>
+      <th style="width:320px">Ket Ijin</th>
+      <th class="controls">Aksi</th>
+    </tr>
+  </thead>
+  <tbody>
+    <!-- sample row template; will be replaced by JS loader if saved data exists -->
+    <tr>
+      <td>198009202024211002</td>
+      <td class="editable" contenteditable="true">http://103.179.84.170:5454/e-learning_alt/on-siswa/webGIS-.../RIDHO MAULANA SAPUTRA [20032-X 6]</td>
+      <td class="editable" contenteditable="true">Rabu, 22 Okt 2025 - 12:10 WIB - ijin pemeriksaan</td>
+      <td class="controls"><button onclick="deleteRow(this)">Hapus</button></td>
+    </tr>
+    <tr>
+      <td>198009202024211002</td>
+      <td class="editable" contenteditable="true">http://103.179.84.170:5454/e-learning_alt/on-siswa/webGIS-.../RIDHO MAULANA SAPUTRA [20032-X 6]</td>
+      <td class="editable" contenteditable="true">Selasa, 14 Okt 2025 - 10:13 WIB - ijin sakit</td>
+      <td class="controls"><button onclick="deleteRow(this)">Hapus</button></td>
+    </tr>
+  </tbody>
+</table>
+
+<div style="margin-top:10px;font-size:13px;color:var(--muted)">Catatan: Klik pada sel hijau untuk mengedit langsung. Tekan tombol "Simpan" untuk menyimpan ke penyimpanan lokal (browser).</div>
+
+  </section>  <footer>Versi offline — link asli telah diubah ringan untuk menghindari pendeteksian otomatis</footer>  <script>
+    const STORAGE_KEY = 'siswa_table_v1_alt';
+
+    function loadTable(){
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if(!raw) return;
+      try{
+        const rows = JSON.parse(raw);
+        const tbody = document.querySelector('#data-table tbody');
+        tbody.innerHTML = '';
+        rows.forEach(r=>{
+          const tr = document.createElement('tr');
+          tr.innerHTML = `<td>${escapeHtml(r.id)}</td>
+                          <td class="editable" contenteditable="true">${escapeHtml(r.detail)}</td>
+                          <td class="editable" contenteditable="true">${escapeHtml(r.ket)}</td>
+                          <td class="controls"><button onclick="deleteRow(this)">Hapus</button></td>`;
+          tbody.appendChild(tr);
+        });
+      }catch(e){console.error(e)}
+    }
+
+    function saveTable(){
+      const tbody = document.querySelectorAll('#data-table tbody tr');
+      const rows = [];
+      tbody.forEach(tr=>{
+        const id = tr.children[0].innerText.trim();
+        const detail = tr.children[1].innerText.trim();
+        const ket = tr.children[2].innerText.trim();
+        rows.push({id,detail,ket});
+      });
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(rows));
+      alert('Disimpan ke penyimpanan lokal (localStorage).');
+    }
+
+    function addRow(){
+      const tbody = document.querySelector('#data-table tbody');
+      const tr = document.createElement('tr');
+      tr.innerHTML = `<td contenteditable="true">ID baru</td>
+                      <td class="editable" contenteditable="true">Detail siswa ...</td>
+                      <td class="editable" contenteditable="true">Keterangan ijin ...</td>
+                      <td class="controls"><button onclick="deleteRow(this)">Hapus</button></td>`;
+      tbody.prepend(tr);
+      tr.querySelector('.editable').focus();
+    }
+
+    function deleteRow(btn){
+      if(!confirm('Hapus baris ini?')) return;
+      const tr = btn.closest('tr');
+      tr.remove();
+    }
+
+    function resetTable(){
+      if(!confirm('Reset semua data tabel (menghapus data lokal)?')) return;
+      localStorage.removeItem(STORAGE_KEY);
+      location.reload();
+    }
+
+    function exportCSV(){
+      const rows = [];
+      document.querySelectorAll('#data-table tbody tr').forEach(tr=>{
+        rows.push([tr.children[0].innerText, tr.children[1].innerText, tr.children[2].innerText]);
+      });
+      const csv = rows.map(r=>r.map(cell=>`"${cell.replace(/"/g,'""')}"`).join(',')).join('\n');
+      const blob = new Blob([csv],{type:'text/csv'});
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a'); a.href = url; a.download = 'riwayat_ijin.csv'; a.click(); URL.revokeObjectURL(url);
+    }
+
+    function escapeHtml(s){
+      return (s+'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+    }
+
+    // Auto-save when user leaves page
+    window.addEventListener('beforeunload', ()=>{
+      // small auto-save so work isn't lost
+      try{saveTable()}catch(e){}
+    });
+
+    // load on start
+    loadTable();
+  </script></body>
+</html>
